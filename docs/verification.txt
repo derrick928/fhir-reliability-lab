@@ -1,0 +1,50 @@
+test_count_mismatch (test_contract.ContractTests.test_count_mismatch) ... ok
+test_duplicate (test_contract.ContractTests.test_duplicate) ... ok
+test_healthy (test_contract.ContractTests.test_healthy) ... ok
+test_invalid_content (test_contract.ContractTests.test_invalid_content) ... ok
+test_malformed_entry (test_contract.ContractTests.test_malformed_entry) ... ok
+test_missing_fixture (test_contract.ContractTests.test_missing_fixture) ... ok
+test_noncanonical_count (test_contract.ContractTests.test_noncanonical_count) ... ok
+test_summary_empty (test_contract.ContractTests.test_summary_empty) ... ok
+test_summary_fail_closed (test_contract.ContractTests.test_summary_fail_closed) ... ok
+test_summary_invalid_slo (test_contract.ContractTests.test_summary_invalid_slo) ... ok
+test_window_error_budget (test_contract.ContractTests.test_window_error_budget) ... ok
+test_wrong_subject (test_contract.ContractTests.test_wrong_subject) ... ok
+test_wrong_type (test_contract.ContractTests.test_wrong_type) ... ok
+test_cli_failure_returns_nonzero (test_http.HttpTests.test_cli_failure_returns_nonzero) ... ok
+test_cli_healthy (test_http.HttpTests.test_cli_healthy) ... ok
+test_fault_matrix (test_http.HttpTests.test_fault_matrix) ... ok
+test_invalid_interval (test_http.HttpTests.test_invalid_interval) ... ok
+test_probe_rejects_invalid_config (test_http.HttpTests.test_probe_rejects_invalid_config) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 1.168s
+
+OK
+
+--- Scenario suite (local Python 3.12) ---
+{"event": "synthetic_probe", "observed_at": "2026-12-28T17:14:13.180424+00:00", "scenario": "healthy", "ok": true, "reason": "ok", "latency_ms": 1.18, "http_status": 200, "expected": "ok", "scenario_passed": true}
+{"event": "synthetic_probe", "observed_at": "2026-12-28T17:14:13.201985+00:00", "scenario": "unavailable", "ok": false, "reason": "http_503", "latency_ms": 0.92, "http_status": 503, "expected": "http_503", "scenario_passed": true}
+{"event": "synthetic_probe", "observed_at": "2026-12-28T17:14:13.223242+00:00", "scenario": "rate_limited", "ok": false, "reason": "http_429", "latency_ms": 0.8, "http_status": 429, "expected": "http_429", "scenario_passed": true}
+{"event": "synthetic_probe", "observed_at": "2026-12-28T17:14:13.425437+00:00", "scenario": "slow", "ok": false, "reason": "slow_transaction", "latency_ms": 201.22, "http_status": 200, "expected": "slow_transaction", "scenario_passed": true}
+{"event": "synthetic_probe", "observed_at": "2026-12-28T17:14:13.933771+00:00", "scenario": "timeout", "ok": false, "reason": "timeout", "latency_ms": 501.77, "http_status": null, "expected": "timeout", "scenario_passed": true}
+{"event": "synthetic_probe", "observed_at": "2026-12-28T17:14:13.956092+00:00", "scenario": "malformed", "ok": false, "reason": "invalid_json", "latency_ms": 1.32, "http_status": 200, "expected": "invalid_json", "scenario_passed": true}
+{"event": "synthetic_probe", "observed_at": "2026-12-28T17:14:13.977565+00:00", "scenario": "wrong_patient", "ok": false, "reason": "subject_mismatch", "latency_ms": 1.05, "http_status": 200, "expected": "subject_mismatch", "scenario_passed": true}
+{"event": "synthetic_probe", "observed_at": "2026-12-28T17:14:13.998917+00:00", "scenario": "duplicate", "ok": false, "reason": "duplicate_id", "latency_ms": 0.88, "http_status": 200, "expected": "duplicate_id", "scenario_passed": true}
+{"event": "synthetic_probe", "observed_at": "2026-12-28T17:14:14.020503+00:00", "scenario": "empty", "ok": false, "reason": "fixture_missing", "latency_ms": 1.09, "http_status": 200, "expected": "fixture_missing", "scenario_passed": true}
+{"event": "synthetic_probe", "observed_at": "2026-12-28T17:14:14.043544+00:00", "scenario": "invalid_content", "ok": false, "reason": "invalid_document", "latency_ms": 1.2, "http_status": 200, "expected": "invalid_document", "scenario_passed": true}
+{"event": "demo_summary", "scenarios": 10, "passed": 10}
+
+Standalone CLI healthy: exit=0 (expected 0)
+{"event": "synthetic_probe", "observed_at": "2026-12-28T17:14:14.206411+00:00", "scenario": "monitor", "ok": true, "reason": "ok", "latency_ms": 2.38, "http_status": 200}
+{"event": "synthetic_probe", "observed_at": "2026-12-28T17:14:14.255559+00:00", "scenario": "monitor", "ok": true, "reason": "ok", "latency_ms": 1.34, "http_status": 200}
+{"event": "synthetic_probe", "observed_at": "2026-12-28T17:14:14.305362+00:00", "scenario": "monitor", "ok": true, "reason": "ok", "latency_ms": 1.03, "http_status": 200}
+{"event": "window_summary", "observations": 3, "successful": 3, "success_percent": 100.0, "target_percent": 99, "within_target": true, "allowed_failures_at_target": 0, "p95_latency_ms": 2.38, "failed_by_reason": {}, "note": "Synthetic sample; not evidence of production availability."}
+
+
+Standalone CLI wrong_patient: exit=2 (expected 2)
+{"event": "synthetic_probe", "observed_at": "2026-12-28T17:14:14.433796+00:00", "scenario": "monitor", "ok": false, "reason": "subject_mismatch", "latency_ms": 2.78, "http_status": 200}
+{"event": "synthetic_probe", "observed_at": "2026-12-28T17:14:14.482301+00:00", "scenario": "monitor", "ok": false, "reason": "subject_mismatch", "latency_ms": 1.18, "http_status": 200}
+{"event": "synthetic_probe", "observed_at": "2026-12-28T17:14:14.532387+00:00", "scenario": "monitor", "ok": false, "reason": "subject_mismatch", "latency_ms": 1.16, "http_status": 200}
+{"event": "window_summary", "observations": 3, "successful": 0, "success_percent": 0.0, "target_percent": 99, "within_target": false, "allowed_failures_at_target": 0, "p95_latency_ms": 2.78, "failed_by_reason": {"subject_mismatch": 3}, "note": "Synthetic sample; not evidence of production availability."}
+
